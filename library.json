@@ -1,0 +1,30 @@
+{
+  "name": "M5Dictaphone",
+  "version": "0.1.0",
+  "description": "Record and play mono PCM audio in memory on M5Unified devices, with WAV export.",
+  "keywords": "m5stack, m5unified, audio, microphone, speaker, recorder, wav, esp32",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/clementvp/M5Dictaphone.git"
+  },
+  "authors": [
+    {
+      "name": "Clement Van Peuter",
+      "email": "clement.vanpeuter@gmail.com"
+    }
+  ],
+  "frameworks": "arduino",
+  "platforms": "espressif32",
+  "headers": "M5Dictaphone.h",
+  "dependencies": {
+    "m5stack/M5Unified": "*"
+  },
+  "examples": [
+    {
+      "name": "Basic",
+      "base": "examples/Basic",
+      "files": ["platformio.ini", "src/main.cpp"]
+    }
+  ]
+}
