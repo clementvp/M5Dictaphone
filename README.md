@@ -40,15 +40,18 @@ This initial version is used in an **M5Stack StickS3** project.
 
 ## 📦 Installation
 
-Add the library to your project's `platformio.ini` with `lib_deps`. M5Unified is pulled in automatically as a dependency.
+Add the library **and M5Unified** to your project's `platformio.ini` with `lib_deps`. M5Dictaphone does not download M5Unified for you, so your project chooses its source and version.
 
 ```ini
 [env]
 framework = arduino
 lib_deps =
+    m5stack/M5Unified
     https://github.com/clementvp/M5Dictaphone.git
-    ; or pin a release: https://github.com/clementvp/M5Dictaphone.git#v0.4.1
+    ; or pin a release: https://github.com/clementvp/M5Dictaphone.git#v0.5.0
 ```
+
+Without M5Unified, the build fails with `M5Unified.h: No such file or directory`. For the StickS3, use the M5Unified and M5PM1 GitHub URLs instead, as the examples do.
 
 Complete examples for the StickS3:
 
