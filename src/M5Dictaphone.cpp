@@ -126,6 +126,15 @@ M5Dictaphone::Result M5Dictaphone::listen() {
   return Result::Ok;
 }
 
+M5Dictaphone::Result M5Dictaphone::stop() {
+  if (!samples_) return Result::NotReady;
+  if (state_ == State::Playing) {
+    M5.Speaker.end();
+    state_ = State::Ready;
+  }
+  return Result::Ok;
+}
+
 M5Dictaphone::Result M5Dictaphone::getClip(ClipView& clip) const {
   clip = {}; // Clear the view so an error cannot leave a stale pointer.
   if (!samples_) return Result::NotReady;

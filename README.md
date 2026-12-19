@@ -119,6 +119,7 @@ void loop() {
 | [`begin(seconds)`](#begin) | Check the hardware and allocate the buffer |
 | [`record(active)`](#record) | Start or stop recording |
 | [`listen()`](#listen) | Play the clip |
+| [`stop()`](#stop) | Stop playback |
 | [`update()`](#update) | Keep audio moving |
 | [`getClip(clip)`](#getclip) | Access the recorded samples |
 | [`writeWav(writer, context)`](#writewav) | Export a complete WAV to a destination you provide |
@@ -162,6 +163,17 @@ Starts playback and returns without waiting for it to finish. The clip remains a
 
 - Returns `NoClip` if no clip is available.
 - Returns `Busy` if recording, finalization or playback is already in progress.
+
+### `stop`
+
+```cpp
+Result stop();
+```
+
+Stops playback immediately and returns to `Ready`. The clip is kept, and the next `listen()` plays it from the start.
+
+- Returns `Ok` and does nothing if nothing is playing. It does not stop a recording: use `record(false)` for that.
+- Returns `NotReady` before `begin()` or after `end()`.
 
 ### `update`
 
@@ -266,7 +278,7 @@ stateDiagram-v2
     Recording --> Finishing: record(false) or duration limit
     Finishing --> Ready: final blocks confirmed via update()
     Ready --> Playing: successful listen()
-    Playing --> Ready: end of playback detected via update()
+    Playing --> Ready: end of playback detected via update(), or stop()
 ```
 
 Calling `end()` from any initialized state returns to `NotReady`.

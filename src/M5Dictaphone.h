@@ -26,6 +26,7 @@ public:
   void end();                         // Stops audio and frees memory.
   Result record(bool active);          // true: start recording; false: finish recording.
   Result listen();                     // Starts playback without waiting for it to finish.
+  Result stop();                       // Stops playback; the clip is kept. Does not stop a recording.
   // Zero-copy view: stop using it before calling record(true) or end().
   Result getClip(ClipView& clip) const;
   // The writer must consume all bytes before returning true. Do not reenter M5Dictaphone.

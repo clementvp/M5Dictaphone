@@ -41,6 +41,8 @@ void loop() {
   if (M5.BtnA.wasHold()) result = audio.record(true);
   if (M5.BtnA.wasReleased()) audio.record(false);
   if (M5.BtnA.wasClicked() && audio.state() == State::Ready) result = audio.listen();
+  // BtnB is the side button on the StickS3: it stops playback.
+  if (M5.BtnB.wasPressed() && audio.state() == State::Playing) result = audio.stop();
 
   // Call even when no button is pressed so the mic gets its next block on time.
   const Result updateResult = audio.update();
@@ -53,7 +55,7 @@ void loop() {
   else if (previousState != audio.state()) {
     switch (audio.state()) {
       case State::Recording: showMessage("Recording..."); break;
-      case State::Playing: showMessage("Playing..."); break;
+      case State::Playing: showMessage("Playing...\nSide: stop"); break;
       case State::Ready: showMessage(audio.reachedLimit() ? "60 s limit reached" : "Tap A to play"); break;
       default: break;
     }
