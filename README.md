@@ -48,10 +48,10 @@ framework = arduino
 lib_deps =
     m5stack/M5Unified
     https://github.com/clementvp/M5Dictaphone.git
-    ; or pin a release: https://github.com/clementvp/M5Dictaphone.git#v0.5.0
+    ; or pin a release: https://github.com/clementvp/M5Dictaphone.git#v0.5.1
 ```
 
-Without M5Unified, the build fails with `M5Unified.h: No such file or directory`. For the StickS3, use the M5Unified and M5PM1 GitHub URLs instead, as the examples do.
+Without M5Unified, the build fails with `M5Unified.h: No such file or directory`.
 
 Complete examples for the StickS3:
 
