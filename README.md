@@ -47,13 +47,13 @@ Add the library to your project's `platformio.ini` with `lib_deps`. M5Unified is
 framework = arduino
 lib_deps =
     https://github.com/clementvp/M5Dictaphone.git
-    ; or pin a release: https://github.com/clementvp/M5Dictaphone.git#v0.1.0
+    ; or pin a release: https://github.com/clementvp/M5Dictaphone.git#v0.2.0
 ```
 
 A complete example is in [examples/Basic](examples/Basic).
 
 > [!IMPORTANT]
-> Keep your existing board configuration. This snippet is not a complete board configuration and does not use the `master` branch.
+> Keep your existing board configuration. This snippet is not a complete board configuration.
 
 ## 🚀 Quick start
 
