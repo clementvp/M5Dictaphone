@@ -24,6 +24,9 @@ public:
 
   Result begin(uint32_t seconds = 30); // Call after M5.begin().
   void end();                         // Stops audio and frees memory.
+  // Optional. 1-255, applied from the next recording; 0 is ignored.
+  // If never called, the M5Unified mic configuration is left untouched.
+  void setMicGain(uint8_t gain);
   Result record(bool active);          // true: start recording; false: finish recording.
   Result listen();                     // Starts playback without waiting for it to finish.
   Result stop();                       // Stops playback; the clip is kept. Does not stop a recording.
@@ -48,4 +51,5 @@ private:
   uint32_t waitStartMs_ = 0;
   bool waiting_ = false;
   State state_ = State::NotReady;
+  uint8_t micGain_ = 0; // 0: not set.
 };

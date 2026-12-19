@@ -44,6 +44,10 @@ void M5Dictaphone::end() {
   state_ = State::NotReady;
 }
 
+void M5Dictaphone::setMicGain(uint8_t gain) {
+  if (gain) micGain_ = gain;
+}
+
 void M5Dictaphone::blockReady(void* context, void* data, size_t count) {
   // The mic task signals block completion without copying samples.
   auto& self = *static_cast<M5Dictaphone*>(context);
@@ -61,6 +65,11 @@ M5Dictaphone::Result M5Dictaphone::record(bool active) {
   if (state_ == State::Finishing) return Result::Busy;
   M5.Speaker.end();
   state_ = State::Ready;
+  if (micGain_) { // The mic reads its configuration when it starts.
+    auto config = M5.Mic.config();
+    config.magnification = micGain_;
+    M5.Mic.config(config);
+  }
   if (!M5.Mic.begin()) return Result::MicError;
   filled_.store(0, std::memory_order_relaxed);
   waiting_ = false;

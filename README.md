@@ -47,7 +47,7 @@ Add the library to your project's `platformio.ini` with `lib_deps`. M5Unified is
 framework = arduino
 lib_deps =
     https://github.com/clementvp/M5Dictaphone.git
-    ; or pin a release: https://github.com/clementvp/M5Dictaphone.git#v0.2.1
+    ; or pin a release: https://github.com/clementvp/M5Dictaphone.git#v0.3.0
 ```
 
 A complete example is in [examples/Basic](examples/Basic).
@@ -117,6 +117,7 @@ void loop() {
 | Method | Purpose |
 | --- | --- |
 | [`begin(seconds)`](#begin) | Check the hardware and allocate the buffer |
+| [`setMicGain(gain)`](#setmicgain) | Optionally set the microphone gain |
 | [`record(active)`](#record) | Start or stop recording |
 | [`listen()`](#listen) | Play the clip |
 | [`stop()`](#stop) | Stop playback |
@@ -140,6 +141,24 @@ Call after `M5.begin()`. It checks that the microphone and speaker are available
 | Zero duration, or a buffer size that cannot be represented | `BadDuration` |
 | Full buffer cannot be allocated | `NoMemory` |
 | Called again without `end()` | `Busy` |
+
+### `setMicGain`
+
+```cpp
+void setMicGain(uint8_t gain);
+```
+
+Optional. Sets how much the microphone signal is amplified while recording (M5Unified's `magnification`).
+
+```cpp
+audio.setMicGain(32); // Twice the StickS3 default of 16.
+```
+
+- Accepts 1 to 255; `0` is ignored. On the StickS3, 16 is the default, 32 doubles the signal and 8 halves it.
+- It applies from the next `record(true)` that starts a recording. It can be called before `begin()`.
+- If you never call it, the library leaves the M5Unified microphone configuration untouched.
+- The gain changes the recorded samples, unlike the playback volume. It amplifies background noise as well as your voice, and too much gain clips the signal.
+- The setting belongs to M5Unified: it stays in place after `end()`.
 
 ### `record`
 
@@ -287,7 +306,7 @@ An error may leave the recorder in a different state than the normal flow shown 
 
 ## 🚦 Result codes
 
-All methods return a `M5Dictaphone::Result`, except the status accessors and `end()`.
+All methods return a `M5Dictaphone::Result`, except the status accessors, `setMicGain()` and `end()`.
 
 | Result | Meaning |
 | --- | --- |
@@ -346,4 +365,5 @@ The internal microphone callback reports which blocks have actually been filled.
 **Left to your application**
 
 - Playback volume (set it through M5Unified, the library does not).
+- Choosing a microphone gain that suits your use (see [`setMicGain`](#setmicgain)).
 - Button gestures, the long-press threshold and display messages.
