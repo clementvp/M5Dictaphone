@@ -47,10 +47,16 @@ Add the library to your project's `platformio.ini` with `lib_deps`. M5Unified is
 framework = arduino
 lib_deps =
     https://github.com/clementvp/M5Dictaphone.git
-    ; or pin a release: https://github.com/clementvp/M5Dictaphone.git#v0.4.0
+    ; or pin a release: https://github.com/clementvp/M5Dictaphone.git#v0.4.1
 ```
 
-A complete example is in [examples/Basic](examples/Basic).
+Complete examples for the StickS3:
+
+| Example | What it shows |
+| --- | --- |
+| [Basic](examples/Basic) | Record, play and stop |
+| [MicGain](examples/MicGain) | Change the microphone gain with the side button and compare |
+| [SaveMemo](examples/SaveMemo) | Save a memo to LittleFS and play it again, even after a restart |
 
 > [!IMPORTANT]
 > Keep your existing board configuration. This snippet is not a complete board configuration.
