@@ -47,7 +47,7 @@ Add the library to your project's `platformio.ini` with `lib_deps`. M5Unified is
 framework = arduino
 lib_deps =
     https://github.com/clementvp/M5Dictaphone.git
-    ; or pin a release: https://github.com/clementvp/M5Dictaphone.git#v0.3.0
+    ; or pin a release: https://github.com/clementvp/M5Dictaphone.git#v0.4.0
 ```
 
 A complete example is in [examples/Basic](examples/Basic).
@@ -119,7 +119,8 @@ void loop() {
 | [`begin(seconds)`](#begin) | Check the hardware and allocate the buffer |
 | [`setMicGain(gain)`](#setmicgain) | Optionally set the microphone gain |
 | [`record(active)`](#record) | Start or stop recording |
-| [`listen()`](#listen) | Play the clip |
+| [`listen()`](#listen) | Play the recorded clip |
+| [`listen(clip)`](#listen) | Play audio you provide |
 | [`stop()`](#stop) | Stop playback |
 | [`update()`](#update) | Keep audio moving |
 | [`getClip(clip)`](#getclip) | Access the recorded samples |
@@ -175,13 +176,28 @@ Result record(bool active);
 ### `listen`
 
 ```cpp
-Result listen();
+Result listen();                     // The recorded clip.
+Result listen(const ClipView& clip); // Audio you provide.
 ```
 
 Starts playback and returns without waiting for it to finish. The clip remains available after playback.
 
 - Returns `NoClip` if no clip is available.
 - Returns `Busy` if recording, finalization or playback is already in progress.
+
+`listen(clip)` plays other audio, such as a memo your application saved earlier and loaded back into memory:
+
+```cpp
+// samples: your own buffer of mono signed 16-bit PCM.
+M5Dictaphone::ClipView memo{samples, sampleCount, 16000};
+audio.listen(memo);
+```
+
+- It behaves like `listen()`: `update()` detects the end, `stop()` stops it and `record(true)` interrupts it.
+- It does not copy the audio. Keep your buffer alive and unchanged while the state is `Playing`.
+- It does not read files or decode compressed audio: your application does that first.
+- The recorded clip is not modified. `getClip()`, `writeWav()` and `hasClip()` still refer to it.
+- `begin()` must have succeeded. Returns `NoClip` if the pointer, sample count or sample rate is zero.
 
 ### `stop`
 

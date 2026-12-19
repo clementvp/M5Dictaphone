@@ -29,6 +29,8 @@ public:
   void setMicGain(uint8_t gain);
   Result record(bool active);          // true: start recording; false: finish recording.
   Result listen();                     // Starts playback without waiting for it to finish.
+  // Plays mono PCM you provide, without copying it: keep it alive while Playing.
+  Result listen(const ClipView& clip);
   Result stop();                       // Stops playback; the clip is kept. Does not stop a recording.
   // Zero-copy view: stop using it before calling record(true) or end().
   Result getClip(ClipView& clip) const;

@@ -124,10 +124,14 @@ M5Dictaphone::Result M5Dictaphone::update() {
 }
 
 M5Dictaphone::Result M5Dictaphone::listen() {
+  return listen({samples_, length_, Rate});
+}
+
+M5Dictaphone::Result M5Dictaphone::listen(const ClipView& clip) {
   if (!samples_) return Result::NotReady;
   if (state_ != State::Ready) return Result::Busy;
-  if (!hasClip()) return Result::NoClip;
-  if (!M5.Speaker.begin() || !M5.Speaker.playRaw(samples_, length_, Rate)) {
+  if (!clip.samples || !clip.sampleCount || !clip.sampleRateHz) return Result::NoClip;
+  if (!M5.Speaker.begin() || !M5.Speaker.playRaw(clip.samples, clip.sampleCount, clip.sampleRateHz)) {
     M5.Speaker.end();
     return Result::SpeakerError;
   }

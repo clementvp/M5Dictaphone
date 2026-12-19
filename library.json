@@ -1,6 +1,6 @@
 {
   "name": "M5Dictaphone",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Record and play mono PCM audio in memory on M5Unified devices, with WAV export.",
   "keywords": "m5stack, m5unified, audio, microphone, speaker, recorder, wav, esp32",
   "license": "MIT",
