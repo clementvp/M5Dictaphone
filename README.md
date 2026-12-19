@@ -47,7 +47,7 @@ Add the library to your project's `platformio.ini` with `lib_deps`. M5Unified is
 framework = arduino
 lib_deps =
     https://github.com/clementvp/M5Dictaphone.git
-    ; or pin a release: https://github.com/clementvp/M5Dictaphone.git#v0.2.0
+    ; or pin a release: https://github.com/clementvp/M5Dictaphone.git#v0.2.1
 ```
 
 A complete example is in [examples/Basic](examples/Basic).
@@ -306,7 +306,7 @@ All methods return a `M5Dictaphone::Result`, except the status accessors and `en
 
 ## 🧠 Audio and memory
 
-Audio is **mono, signed 16-bit PCM at 16,000 samples per second**, in blocks of 320 samples (20 ms). It is stored as raw samples in memory, not as a WAV file.
+Audio is **mono, signed 16-bit PCM at 16,000 samples per second**, in blocks of 1,600 samples (100 ms). It is stored as raw samples in memory, not as a WAV file.
 
 ```text
 Audio memory = duration in seconds × 16,000 × 2 bytes

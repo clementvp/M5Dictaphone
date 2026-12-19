@@ -4,7 +4,7 @@
 
 namespace {
 constexpr uint32_t Rate = 16000;
-constexpr size_t Block = 320; // 20 ms of audio.
+constexpr size_t Block = 1600; // 100 ms of audio.
 constexpr uint32_t FinishTimeoutMs = 200; // Max wait for the last mic block notifications.
 }
 
